@@ -5,7 +5,7 @@ from django.core.management.base import BaseCommand
 from pages.models import Page
 from blog.models import BlogPage
 
-OUTPUT_DIR = "static_site/"
+OUTPUT_DIR = "static_site/pages/"
 OUTPUT_DIR_BLOG = f"{OUTPUT_DIR}blog/"
 
 
@@ -25,7 +25,9 @@ class Command(BaseCommand):
                 f"{OUTPUT_DIR_BLOG}{blog_page.published}-{blog_page.slug}.md"
             )
             with open(output_filename, "w") as outfile:
-                outfile.write(blog_page.content)
+                outfile.write(
+                    f"# {blog_page.title}\n\n*Published {blog_page.published}*\n\n{blog_page.content}"
+                )
             updated_timestamp = blog_page.updated.timestamp()
             os.utime(output_filename, (updated_timestamp, updated_timestamp))
 
